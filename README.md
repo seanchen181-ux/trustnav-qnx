@@ -110,6 +110,18 @@ trustnav-replay-win.exe demo\gps-outage.csv
 
 To refresh the evidence, rebuild and run `sh run-qemu.sh | tee evidence/qnx800-qemu-run.log`. In a video, show the `uname -a` line, the last `NORMAL` reply, and the supervisor's `INPUT_STALE` row with trigger `timer`. The GPS outage case shows `GNSS_LOST` before the uncertainty-driven HOLD. If editing in the existing product film, label the clips **QNX supervisor demo** and **TrustNav operator replay**.
 
+## Demo video
+
+The submission video starts with a real QNX 8.0 run in QEMU. The terminal session was captured with util-linux `script` (`tools/record-demo.sh`) and played back with its original timing, unedited; the raw capture is in [`evidence/qnx800-qemu-video-capture.log`](evidence/qnx800-qemu-video-capture.log) with its timing file. In that run the timer raised `HOLD,INPUT_STALE` at an input age of 516 ms.
+
+| Time | What you see |
+| --- | --- |
+| 0:16 | QNX boots in QEMU and prints `uname -a` |
+| 0:17 | GPS outage: `DEGRADED,GNSS_LOST`, then `HOLD,SIGMA_HOLD` at 0.75 m |
+| 0:19 | Input stops: `HOLD,INPUT_STALE,516,timer`, then `TRUSTNAV_QEMU_PASS` |
+| 0:20–0:47 | The same run explained step by step, how it runs on QNX, repository link |
+| 0:52 | TrustNav operator replay on orchard data (separate system, not running on QNX) |
+
 ## License
 
 MIT. See [`LICENSE`](LICENSE). QNX SDP, its runtime and the boot image built from it are not included; build them with your own QNX license.
