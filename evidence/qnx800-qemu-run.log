@@ -1,0 +1,66 @@
+# TrustNav QNX 8.0 QEMU run
+# captured: 2026-12-15T07:21:10Z
+# host: Ubuntu 22.04.5 LTS on WSL 2, kernel 6.6.114.1-microsoft-standard-WSL2
+# qemu: QEMU emulator version 6.2.0 (Debian 1:6.2+dfsg-2ubuntu6.32)
+# accel: tcg (no /dev/kvm)
+# image sha256: fba9d269ca2878ab4b8354c1fe8ea480ad51c517412707ea113a73f94daa69a0  build/trustnav-qemu.ifs
+# command: sh run-qemu.sh
+#
+SeaBIOS (version 1.15.0-1)
+
+
+iPXE (https://ipxe.org) 00:02.0 CA00 PCI2.10 PnP PMM+1FF8B0D0+1FECB0D0 CA00
+Press Ctrl-B to configure iPXE (PCI 00:02.0)...                                                                               
+
+
+Booting from ROM..
+non UEFI or UEFI+CSM boot
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+QNX localhost 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+PASS: policy replay matches demo/expected.csv
+
+=== normal ===
+time_s,mode,sigma_m,gnss_ok,disagree,reason
+0.00,NORMAL,0.10,1,0,HEALTHY
+0.10,NORMAL,0.12,1,0,HEALTHY
+0.20,NORMAL,0.13,1,0,HEALTHY
+0.30,NORMAL,0.11,1,0,HEALTHY
+timestamp_ms,mode,reason,input_age_ms,trigger
+0,HOLD,WAITING_FOR_INPUT,,startup
+56,NORMAL,HEALTHY,0,sample
+PASS: normal
+
+=== gps-outage ===
+time_s,mode,sigma_m,gnss_ok,disagree,reason
+0.00,NORMAL,0.10,1,0,HEALTHY
+0.10,DEGRADED,0.18,0,0,GNSS_LOST
+0.20,DEGRADED,0.25,0,0,GNSS_LOST
+0.30,HOLD,0.75,0,0,SIGMA_HOLD
+0.40,DEGRADED,0.71,1,0,SIGMA_DEGRADED
+0.50,NORMAL,0.24,1,0,HEALTHY
+timestamp_ms,mode,reason,input_age_ms,trigger
+0,HOLD,WAITING_FOR_INPUT,,startup
+66,NORMAL,HEALTHY,0,sample
+171,DEGRADED,GNSS_LOST,0,sample
+376,HOLD,SIGMA_HOLD,0,sample
+478,DEGRADED,SIGMA_DEGRADED,0,sample
+581,NORMAL,HEALTHY,0,sample
+PASS: gps-outage
+
+=== input-stale ===
+time_s,mode,sigma_m,gnss_ok,disagree,reason
+0.00,NORMAL,0.10,1,0,HEALTHY
+0.10,NORMAL,0.12,1,0,HEALTHY
+0.20,NORMAL,0.13,1,0,HEALTHY
+0.30,NORMAL,0.11,1,0,HEALTHY
+Input paused for 1000 ms; the producer is still connected.
+After pause: HOLD,INPUT_STALE
+timestamp_ms,mode,reason,input_age_ms,trigger
+0,HOLD,WAITING_FOR_INPUT,,startup
+55,NORMAL,HEALTHY,0,sample
+876,HOLD,INPUT_STALE,512,timer
+PASS: input-stale
+Log prefix: /dev/shmem/trustnav-demo-5-
+TRUSTNAV_QEMU_PASS
+# qemu exit status: 0 after 3 s
